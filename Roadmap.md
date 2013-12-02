@@ -1,5 +1,49 @@
-
 This is more of a wish-list than a roadmap right now, but here are some things we'd love to have in xctool:
 
-* ...
-* ...
+* __Annotations that control how tests are run.__
+
+  Sometimes we write tests that are only applicable to a certain iOS SDK version, or even a certain device type (e.g. the 3.5" vs 4" simulator).  There's currently no way to express these preferences or make the test runner handle these preferences.
+  
+  We'd like to be able to annotate our test code with extra attributes.  Before _xctool_ runs a test bundle, it would first query the test bundle to discover these preferences, then do the test run while honoring those preferences.  The querying already happens via _otest-query_ - we fetch a list of all test cases in the bundle - so now we need to extend this to dump extra attributes about each test.
+  
+  To start, we'd probably want attributes to control: SDK version, device type, timeout.
+  
+  How do we add annotations to Obj-C which doesn't have them?  I don't know.  Here's one idea, but maybe there's something better we can do.
+  
+  We could add a __TEST__ macro that looks like the following...
+  
+  ```objc
+  TEST(testSomething, @{SDKS : @["6.0”, "7.0"],
+                        DEVICES : @["iPhone Retina (4-inch)"],
+                        TIMEOUT : 10.0,
+                        })
+  {
+    XCTFail("This test fails!");
+  }
+```
+
+  ... but expands to ...
+  
+  ```objc
+  - (NSDictionary *)annotations_testSomething
+  {
+    // otest-query will call this method for each test case.
+    return @{SDKS : @["6.0", "7.0"],
+             DEVICES : @["iPhone Retina (4-inch)"],
+             TIMEOUT : 10.0};
+  }
+  
+  - (void)testSomething
+  {
+    XCTFail("This test fails!");
+  }
+```
+
+  _otest-query_ will then be able to invoke this special annotations method to retrieve the attributes for a given test.  Then, instead of _otest-query_ returning just a JSON array of test names, it could return something like ...
+  
+  ```js
+[
+  {"name": "SomeTestClass/testSomething", "annotations": {"SDKS": ["6.0, "7.0"], "TIMEOUT": "10.0"}},
+  {"name": "SomeTestClass/testSomethingElse", "annotations": {}}
+]
+```
