@@ -49,3 +49,11 @@ This is more of a wish-list than a roadmap right now, but here are some things w
   {"name": "SomeTestClass/testSomethingElse", "annotations": {}}
 ]
   ```
+
+* __Monitoring of infrastructure failures.__
+
+  We need monitoring to help us identify problems in xctool across Facebook's and Travis-CI's build clusters.  For example, we've seen instances where the simulator will fail to launch for application tests, but we don't have any idea how wide spread the problem is.
+  
+  We should build a new xctool reporter that can log info about infrastructure failures (like the simulator failing to start).  It might also be interesting to log stats about build / test times in the aggregate.  Of course, it should be careful to not log anything specific to private projects.
+  
+  If we made it log to Parse, we could possible re-use it between FB and Travis-CI.
