@@ -45,7 +45,7 @@ This is more of a wish-list than a roadmap right now, but here are some things w
   
   ```js
 [
-  {"name": "SomeTestClass/testSomething", "annotations": {"SDKS": ["6.0, "7.0"], "TIMEOUT": "10.0"}},
+  {"name": "SomeTestClass/testSomething", "annotations": {"SDKS": ["6.0, "7.0"], "TIMEOUT": 10.0}},
   {"name": "SomeTestClass/testSomethingElse", "annotations": {}}
 ]
   ```
