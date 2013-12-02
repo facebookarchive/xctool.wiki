@@ -39,7 +39,7 @@ This is more of a wish-list than a roadmap right now, but here are some things w
   {
     XCTFail("This test fails!");
   }
-```
+  ```
 
   _otest-query_ will then be able to invoke this special annotations method to retrieve the attributes for a given test.  Then, instead of _otest-query_ returning just a JSON array of test names, it could return something like ...
   
@@ -48,4 +48,4 @@ This is more of a wish-list than a roadmap right now, but here are some things w
   {"name": "SomeTestClass/testSomething", "annotations": {"SDKS": ["6.0, "7.0"], "TIMEOUT": "10.0"}},
   {"name": "SomeTestClass/testSomethingElse", "annotations": {}}
 ]
-```
+  ```
