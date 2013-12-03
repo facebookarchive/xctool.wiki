@@ -7,7 +7,6 @@ This is more of a wish-list than a roadmap right now, but here are some things w
 * [Disabled test black-list.](Wishlist#disabled-test-black-list)
 * [Enforced time-outs for tests.](Wishlist#enforced-time-outs-for-tests)
 * [BDD-style output for the Kiwi + Specta test frameworks.](Wishlist#bdd-style-output-for-the-kiwi--specta-test-frameworks)
-* [BDD-style output for the Kiwi + Specta test frameworks.](Wishlist#bdd-style-output-for-the-kiwi--specta-test-frameworks)
 * [Make code-coverage work out-of-the-box with xctool.](Wishlist#make-code-coverage-work-out-of-the-box-with-xctool)
 
 ----
