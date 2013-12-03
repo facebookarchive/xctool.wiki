@@ -57,3 +57,20 @@ This is more of a wish-list than a roadmap right now, but here are some things w
   We should build a new xctool reporter that can log info about infrastructure failures (like the simulator failing to start).  It might also be interesting to log stats about build / test times in the aggregate.  Of course, it should be careful to not log anything specific to private projects.
   
   If we made it log to Parse, we could possible re-use it between FB and Travis-CI.
+
+* __Resume running partially completed test bundles__.
+
+  Suppose you have a test bundle with 5 tests, and the 3rd test crashes.
+
+  Today, we’d report something like …
+
+  ```
+SomeTest/testOne (passed or failed)
+SomeTest/testTwo: (passed or failed)
+SomeTest/testThree: (crashed while running)
+SomeTest/testFour: (never ran, because testThree crashed)
+SomeTest/testFive: (never ran, because testThree crashed)
+
+  ```
+
+  … but, that’s lame.  We should run this test bundle again, this time running only those final two tests that never ran.  We shouldn’t skip tests just because an earlier test crashed.
