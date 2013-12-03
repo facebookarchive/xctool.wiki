@@ -1,7 +1,7 @@
 This is more of a wish-list than a roadmap right now, but here are some things we'd love to have in xctool:
 
-* [Annotations that control how tests are run.][annotations-that-control-how-tests-are-run]
-* [Monitoring of infrastructure failures.](#monitoring-of-infrastructure-failures)
+* [Annotations that control how tests are run.](Roadmap#annotations-that-control-how-tests-are-run)
+* [Monitoring of infrastructure failures.](Roadmap#monitoring-of-infrastructure-failures)
 * [Resume running partially completed test bundles.](#resume-running-partially-completed-test-bundles)
 * [Automatically identify flaky tests.](#automatically-identify-flaky-tests)
 * [Disabled test black-list.](#disabled-test-black-list)
