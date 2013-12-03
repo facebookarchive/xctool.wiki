@@ -77,8 +77,8 @@ SomeTest/testFive: (never ran, because testThree crashed)
 
 * __Automatically re-run failed tests, and if they pass the second time, label them flaky.__
 
-We occasionally get flaky tests.  They might be too timing dependent (e.g. quick timeouts).  They might be flaky when run concurrently with other tests (we’ve seen this with tests that use the same hard-coded temp file paths).  They might only pass or fail when run in a certain order (e.g. an earlier test might tickle some global state and not clean up after itself, and this might cause problems for later tests run in the same process).
+  We occasionally get flaky tests.  They might be too timing dependent (e.g. quick timeouts).  They might be flaky when run concurrently with other tests (we’ve seen this with tests that use the same hard-coded temp file paths).  They might only pass or fail when run in a certain order (e.g. an earlier test might tickle some global state and not clean up after itself, and this might cause problems for later tests run in the same process).
 
-When tests fail, we should re-run them 1 or 2 times to see if it’s a constant failure.
+  When tests fail, we should re-run them 1 or 2 times to see if it’s a constant failure.
 
-_flaky_ should also be a proper error state along with _passed_, _failed_, _errored_, etc.
+  _flaky_ should also be a proper error state along with _passed_, _failed_, _errored_, etc.
