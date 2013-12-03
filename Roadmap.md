@@ -1,6 +1,14 @@
 This is more of a wish-list than a roadmap right now, but here are some things we'd love to have in xctool:
 
 * [Annotations that control how tests are run.](#annotations-that-control-how-tests-are-run)
+* [Monitoring of infrastructure failures.](#monitoring-of-infrastructure-failures)
+* [Resume running partially completed test bundles.](#resume-running-partially-completed-test-bundles)
+* [Automatically identify flaky tests.](#automatically-identify-flaky-tests)
+* [Disabled test black-list.](#disabled-test-black-list)
+* [Enforced time-outs for tests.](#enforced-time-outs-for-tests)
+* [BDD-style output for the Kiwi + Specta test frameworks.](#bdd-style-output-for-the-kiwi--specta-test-frameworks)
+* [BDD-style output for the Kiwi + Specta test frameworks.](#bdd-style-output-for-the-kiwi--specta-test-frameworks)
+* [Make code-coverage work out-of-the-box with xctool.](#make-code-coverage-work-out-of-the-box-with-xctool)
 
 ----
 
