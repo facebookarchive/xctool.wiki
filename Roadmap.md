@@ -95,3 +95,26 @@ SomeTest/testFive: (never ran, because testThree crashed)
 
   If a test decides to dead-lock, xctool will appear to hang indefinitely.  We should add some soft of watch-dog that will kill hung tests.  We see this occasionally at Facebook in our iOS tests.  It's especially frustrating because it looks like a bug in xctool at first, but really it's a bug in the test code.
   
+* __BDD-style output for the Kiwi + Specta test frameworks.__
+
+  Right now, Kiwi test output looks like …
+
+  ```
+run-test KiwiTests-XCTest.xctest (iphonesimulator7.0, logic-test, GC OFF)
+      -[KiwiTests_XCTest Foo_ItDoesSomething]
+    ✓ -[KiwiTests_XCTest Foo_ItDoesSomething] (3 ms)
+      -[KiwiTests_XCTest Foo_ItDoesAnotherthing]
+    ✓ -[KiwiTests_XCTest Foo_ItDoesAnotherthing] (0 ms)
+  ```
+
+  It’d be awesome if it could instead look like …
+
+  ```
+run-test KiwiTests-XCTest.xctest (iphonesimulator7.0, logic-test, GC OFF)
+
+      Foo
+        does something ✓ (3 ms)
+        does another thing ✓ (0 ms)      
+  ```
+
+  Kiwi knows the full-text description for the _describe_ and _it_ blocks, but we’re not currently capturing that inside of _otest-shim_.  The BDD community would probably love this.
