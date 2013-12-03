@@ -82,3 +82,11 @@ SomeTest/testFive: (never ran, because testThree crashed)
   When tests fail, we should re-run them 1 or 2 times to see if it’s a constant failure.
 
   _flaky_ should also be a proper error state along with _passed_, _failed_, _errored_, etc.
+
+* __Disabled test black-list.__
+
+  We’d like to have a better way to disable specific tests in our continuous integration runs.  Something like a black-list of specific tests to skip.
+
+  At FB, we typically disable iOS tests by renaming the method to something like `DISABLED_testSomething`.  For us, this is better than unchecking a specific test in the Xcode scheme since we have many schemes / workspaces and we’d have to update them all.  And, it’s better than commenting out the code since it’d be more likely to rot that way.  The downside is this requires a commit.
+
+  We should add an option to the __run-tests__ command that reads in a text file of test cases to skip.  Once we have this, we can integrate it with FB’s web-based, database-backed tool that lets quickly enable/disable tests.
