@@ -123,7 +123,7 @@ run-test KiwiTests-XCTest.xctest (iphonesimulator7.0, logic-test, GC OFF)
 
   It looks like code coverage currently requires weird hacks to get working —
 
-  <https://www.cocoanetics.com/2013/10/xcode-coverage/>
-  <http://www.bubblefoundry.com/blog/2013/09/generating-ios-code-coverage-reports/>
+  * <https://www.cocoanetics.com/2013/10/xcode-coverage/>
+  * <http://www.bubblefoundry.com/blog/2013/09/generating-ios-code-coverage-reports/>
 
   Could we make testing with code-coverage work out-of-the-box with xctool?  It’d be great if the __run-tests__ action could automatically output HTML code coverage results without requiring any code or project modifications.
