@@ -118,3 +118,14 @@ run-test KiwiTests-XCTest.xctest (iphonesimulator7.0, logic-test, GC OFF)
   ```
 
   Kiwi knows the full-text description for the _describe_ and _it_ blocks, but we’re not currently capturing that inside of _otest-shim_.  The BDD community would probably love this.
+
+* __Make code-coverage a key feature of xctool.__
+
+  Could we make testing with code-coverage work out-of-the-box with xctool?
+
+  It looks like code coverage currently requires weird hacks to get working —
+
+  <https://www.cocoanetics.com/2013/10/xcode-coverage/>
+  <http://www.bubblefoundry.com/blog/2013/09/generating-ios-code-coverage-reports/>
+
+  It’d be great if the __run-tests__ action could automatically output HTML code coverage results without requiring any code or project modifications.
