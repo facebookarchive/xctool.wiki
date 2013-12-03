@@ -1,6 +1,6 @@
 This is more of a wish-list than a roadmap right now, but here are some things we'd love to have in xctool:
 
-* __Annotations that control how tests are run.__
+### Annotations that control how tests are run.
 
   Sometimes we write tests that are only applicable to a certain iOS SDK version, or even a certain device type (e.g. the 3.5" vs 4" simulator).  There's currently no way to express these preferences or make the test runner handle these preferences.
   
