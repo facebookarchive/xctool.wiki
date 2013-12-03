@@ -121,7 +121,7 @@ run-test KiwiTests-XCTest.xctest (iphonesimulator7.0, logic-test, GC OFF)
 
 * __Make code-coverage work out-of-the-box with xctool.__
 
-  It looks like code coverage currently requires weird hacks to get working —
+  It seems pretty hard to setup iOS testing with code coverage:
 
   * <https://www.cocoanetics.com/2013/10/xcode-coverage/>
   * <http://www.bubblefoundry.com/blog/2013/09/generating-ios-code-coverage-reports/>
