@@ -90,3 +90,8 @@ SomeTest/testFive: (never ran, because testThree crashed)
   At FB, we typically disable iOS tests by renaming the method to something like `DISABLED_testSomething`.  For us, this is better than unchecking a specific test in the Xcode scheme since we have many schemes / workspaces and we’d have to update them all.  And, it’s better than commenting out the code since it’d be more likely to rot that way.  The downside is this requires a commit.
 
   We should add an option to the __run-tests__ command that reads in a text file of test cases to skip.  Once we have this, we can integrate it with FB’s web-based, database-backed tool that lets quickly enable/disable tests.
+
+* __Enforced time-outs for tests.__
+
+  If a test decides to dead-lock, xctool will appear to hang indefinitely.  We should add some soft of watch-dog that will kill hung tests.  We see this occasionally at Facebook in our iOS tests.  It's especially frustrating because it looks like a bug in xctool at first, but really it's a bug in the test code.
+  
