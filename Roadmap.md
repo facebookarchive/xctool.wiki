@@ -1,6 +1,6 @@
 This is more of a wish-list than a roadmap right now, but here are some things we'd love to have in xctool:
 
-### Annotations that control how tests are run.
+#### Annotations that control how tests are run.
 
   Sometimes we write tests that are only applicable to a certain iOS SDK version, or even a certain device type (e.g. the 3.5" vs 4" simulator).  There's currently no way to express these preferences or make the test runner handle these preferences.
   
@@ -50,7 +50,7 @@ This is more of a wish-list than a roadmap right now, but here are some things w
 ]
   ```
 
-* __Monitoring of infrastructure failures.__
+#### __Monitoring of infrastructure failures.__
 
   We need monitoring to help us identify problems in xctool across Facebook's and Travis-CI's build clusters.  For example, we've seen instances where the simulator will fail to launch for application tests, but we don't have any idea how wide spread the problem is.
   
@@ -58,7 +58,7 @@ This is more of a wish-list than a roadmap right now, but here are some things w
   
   If we made it log to Parse, we could possible re-use it between FB and Travis-CI.
 
-* __Resume running partially completed test bundles__.
+#### __Resume running partially completed test bundles__.
 
   Suppose you have a test bundle with 5 tests, and the 3rd test crashes.
 
@@ -75,7 +75,7 @@ SomeTest/testFive: (never ran, because testThree crashed)
 
   … but, that’s lame.  We should run this test bundle again, this time running only those final two tests that never ran.  We shouldn’t skip tests just because an earlier test crashed.
 
-* __Automatically identify flaky tests.__
+#### __Automatically identify flaky tests.__
 
   We occasionally get flaky tests.  They might be too timing dependent (e.g. quick timeouts).  They might be flaky when run concurrently with other tests (we’ve seen this with tests that use the same hard-coded temp file paths).  They might only pass or fail when run in a certain order (e.g. an earlier test might tickle some global state and not clean up after itself, and this might cause problems for later tests run in the same process).
 
@@ -83,7 +83,7 @@ SomeTest/testFive: (never ran, because testThree crashed)
 
   _flaky_ should also be a proper error state along with _passed_, _failed_, _errored_, etc.
 
-* __Disabled test black-list.__
+#### __Disabled test black-list.__
 
   We’d like to have a better way to disable specific tests in our continuous integration runs.  Something like a black-list of specific tests to skip.
 
@@ -91,11 +91,11 @@ SomeTest/testFive: (never ran, because testThree crashed)
 
   We should add an option to the __run-tests__ command that reads in a text file of test cases to skip.  Once we have this, we can integrate it with FB’s web-based, database-backed tool that lets quickly enable/disable tests.
 
-* __Enforced time-outs for tests.__
+#### __Enforced time-outs for tests.__
 
   If a test decides to dead-lock, xctool will appear to hang indefinitely.  We should add some soft of watch-dog that will kill hung tests.  We see this occasionally at Facebook in our iOS tests.  It's especially frustrating because it looks like a bug in xctool at first, but really it's a bug in the test code.
   
-* __BDD-style output for the Kiwi + Specta test frameworks.__
+#### __BDD-style output for the Kiwi + Specta test frameworks.__
 
   Right now, Kiwi test output looks like …
 
@@ -119,7 +119,7 @@ run-test KiwiTests-XCTest.xctest (iphonesimulator7.0, logic-test, GC OFF)
 
   Kiwi knows the full-text description for the _describe_ and _it_ blocks, but we’re not currently capturing that inside of _otest-shim_.  The BDD community would probably love this.
 
-* __Make code-coverage work out-of-the-box with xctool.__
+#### __Make code-coverage work out-of-the-box with xctool.__
 
   It seems pretty hard to setup iOS testing with code coverage:
 
