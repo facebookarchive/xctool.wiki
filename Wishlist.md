@@ -1,4 +1,4 @@
-This is more of a wish-list than a roadmap right now, but here are some things we'd love to have in xctool:
+Here are some things we'd love to have in xctool:
 
 * [Annotations that control how tests are run.](Wishlist#annotations-that-control-how-tests-are-run)
 * [Monitoring of infrastructure failures.](Wishlist#monitoring-of-infrastructure-failures)
