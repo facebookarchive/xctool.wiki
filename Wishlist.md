@@ -2,7 +2,6 @@ Here are some things we'd love to have in xctool:
 
 * [Annotations that control how tests are run.](Wishlist#annotations-that-control-how-tests-are-run)
 * [Monitoring of infrastructure failures.](Wishlist#monitoring-of-infrastructure-failures)
-* [Resume running partially completed test bundles.](Wishlist#resume-running-partially-completed-test-bundles)
 * [Automatically identify flaky tests.](Wishlist#automatically-identify-flaky-tests)
 * [Disabled test black-list.](Wishlist#disabled-test-black-list)
 * [Enforced time-outs for tests.](Wishlist#enforced-time-outs-for-tests)
@@ -70,23 +69,6 @@ Here are some things we'd love to have in xctool:
   We should build a new xctool reporter that can log info about infrastructure failures (like the simulator failing to start).  It might also be interesting to log stats about build / test times in the aggregate.  Of course, it should be careful to not log anything specific to private projects.
   
   If we made it log to Parse, we could possible re-use it between FB and Travis-CI.
-
-#### __Resume running partially completed test bundles__.
-
-  Suppose you have a test bundle with 5 tests, and the 3rd test crashes.
-
-  Today, we’d report something like …
-
-  ```
-SomeTest/testOne (passed or failed)
-SomeTest/testTwo: (passed or failed)
-SomeTest/testThree: (crashed while running)
-SomeTest/testFour: (never ran, because testThree crashed)
-SomeTest/testFive: (never ran, because testThree crashed)
-
-  ```
-
-  … but, that’s lame.  We should run this test bundle again, this time running only those final two tests that never ran.  We shouldn’t skip tests just because an earlier test crashed.
 
 ----
 
